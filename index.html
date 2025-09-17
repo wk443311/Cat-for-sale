@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Profile Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Pet theme background pattern */
+        .pet-pattern {
+            background: linear-gradient(135deg, #fef3e2 0%, #fdf2f8 50%, #f0f9ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pet-pattern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(173, 216, 230, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 218, 185, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Floating hearts animation */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .heart:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .heart:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .heart:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .heart:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .heart:nth-child(7) { left: 70%; animation-delay: 0.5s; }
+        .heart:nth-child(8) { left: 80%; animation-delay: 1.5s; }
+        .heart:nth-child(9) { left: 90%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10%, 90% { opacity: 1; }
+            50% { transform: translateY(-10vh) rotate(180deg); }
+        }
+
+        /* Paw print animation */
+        .paw-print {
+            width: 30px;
+            height: 30px;
+            background: rgba(139, 69, 19, 0.2);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            animation: pawBounce 3s ease-in-out infinite;
+        }
+
+        .paw-print::before,
+        .paw-print::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 12px;
+            background: rgba(139, 69, 19, 0.2);
+            border-radius: 50%;
+        }
+
+        .paw-print::before {
+            top: -5px;
+            left: 5px;
+        }
+
+        .paw-print::after {
+            top: -5px;
+            right: 5px;
+        }
+
+        @keyframes pawBounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        /* Custom button styles */
+        .pet-button {
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .pet-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Pet name styling */
+        .pet-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #8b4513;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin: 15px 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        /* Card styling */
+        .pet-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            border-color: rgba(255, 182, 193, 0.6);
+        }
+
+        /* Profile picture styling */
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 182, 193, 0.5);
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .profile-pic:hover {
+            border-color: rgba(255, 182, 193, 0.8);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts">
+        <div class="heart">💖</div>
+        <div class="heart">🐾</div>
+        <div class="heart">💕</div>
+        <div class="heart">🐕</div>
+        <div class="heart">💖</div>
+        <div class="heart">🐱</div>
+        <div class="heart">💕</div>
+        <div class="heart">🐾</div>
+        <div class="heart">💖</div>
+    </div>
+
+    <div class="min-h-screen pet-pattern flex items-center justify-center p-4">
+        <div class="w-full max-w-4xl relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-5xl font-bold mb-4" style="color: #8b4513; text-shadow: 3px 3px 6px rgba(0,0,0,0.2);">
+                    🐾 Pet Profile Gallery 🐾
+                </h1>
+                <p class="text-xl" style="color: #d2691e;">Love • Cats • Dogs</p>
+            </div>
+
+            <!-- Pet Cards Grid -->
+            <div class="grid md:grid-cols-2 gap-12 mb-8">
+                <!-- First Pet Card - Fein -->
+                <div class="pet-card text-center">
+                    <div class="mb-6">
+                        <!-- To customize: Change the src URL below to your desired image for Fein -->
+                        <img
+                            src="https://i.postimg.cc/SNyn6K59/qt-q-27.jpg"
+                            alt="Fein - Pet Profile Picture"
+                            class="profile-pic mx-auto"
+                        />
+                    </div>
+                    <!-- Pet Name -->
+                    <div class="pet-name">🐕 Rufus 🐕</div>
+                    <!-- Click Here Button -->
+                    <button 
+                        class="pet-button w-full text-lg"
+                        onclick="window.open('https://otieu.com/4/9809281', '_blank')"
+                    >
+                        Click Here
+                    </button>
+                    <!-- To customize: Change the YouTube URL above to your desired link for Fein -->
+                </div>
+
+                <!-- Second Pet Card - Dell -->
+                <div class="pet-card text-center">
+                    <div class="mb-6">
+                        <!-- To customize: Change the src URL below to your desired image for Dell -->
+                        <img
+                            src="https://i.postimg.cc/SNyn6K59/qt-q-27.jpg"
+                            alt="Dell - Pet Profile Picture"
+                            class="profile-pic mx-auto"
+                        />
+                    </div>
+                    <!-- Pet Name -->
+                    <div class="pet-name">🐱 RUFUS 🐱</div>
+                    <!-- Click Here Button -->
+                    <button 
+                        class="pet-button w-full text-lg"
+                        onclick="window.open('https://familypawshaven.com/available-kittens', '_blank')"
+                    >
+                        Click Here
+                    </button>
+                    <!-- To customize: Change the YouTube URL above to your desired link for Dell -->
+                </div>
+            </div>
+
+            <!-- Animated Paw Prints -->
+            <div class="fixed top-10 left-10 paw-print" style="animation-delay: 0s;"></div>
+            <div class="fixed top-20 right-20 paw-print" style="animation-delay: 1s;"></div>
+            <div class="fixed bottom-20 left-20 paw-print" style="animation-delay: 2s;"></div>
+            <div class="fixed bottom-10 right-10 paw-print" style="animation-delay: 1.5s;"></div>
+        </div>
+    </div>
+
+    <!-- 
+    CUSTOMIZATION INSTRUCTIONS:
+    
+    1. To change pet images:
+       - Replace "/cute-puppy-profile-picture.jpg" with your image URL for Fein
+       - Replace "/cute-kitten-profile-picture.jpg" with your image URL for Dell
+    
+    2. To change YouTube links:
+       - Find the onclick="window.open('https://www.youtube.com', '_blank')" lines
+       - Replace 'https://www.youtube.com' with your desired YouTube URLs
+    
+    3. To change pet names:
+       - Find the lines with "🐕 Fein 🐕" and "🐱 Dell 🐱"
+       - Replace "Fein" and "Dell" with your desired pet names
+    
+    4. To change button text:
+       - Find the "Click Here" text inside the button tags
+       - Replace with your desired button text
+    -->
+</body>
+</html>
